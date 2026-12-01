@@ -1,14 +1,14 @@
 {
- "actualizado": "2026-11-25",
- "hasta_jornada": 6,
+ "actualizado": "2026-12-01",
+ "hasta_jornada": 7,
  "extra": {
-  "7": {
-   "h": "11:00",
-   "c": "Municipal Ramiro Almendros (anexo 2) / Cabanillas del Campo"
-  },
   "8": {
-   "h": "",
+   "h": "11:00",
    "c": "Obispo Laplana (Campo 1)"
+  },
+  "9": {
+   "h": "",
+   "c": "Municipal Ramiro Almendros (anexo 2) / Cabanillas del Campo"
   }
  },
  "partidos": [
@@ -353,60 +353,60 @@
    "f": "2026-11-29",
    "l": "E.F. C.D. Salesianos",
    "v": "C.D. San José Obrero",
-   "gl": null,
-   "gv": null
+   "gl": 10,
+   "gv": 1
   },
   {
    "j": 7,
    "f": "2026-11-28",
    "l": "E.M.F. Azuqueca de Henares \"A\"",
    "v": "E.F.B. Conquense",
-   "gl": null,
-   "gv": null
+   "gl": 2,
+   "gv": 4
   },
   {
    "j": 7,
    "f": "2026-11-28",
    "l": "Dinamo Guadalajara",
    "v": "E.M.F. Alovera",
-   "gl": null,
-   "gv": null
+   "gl": 2,
+   "gv": 5
   },
   {
    "j": 7,
    "f": "2026-11-28",
    "l": "Academia Albiceleste",
    "v": "C.D. Atlético Guadalajara",
-   "gl": null,
-   "gv": null
+   "gl": 1,
+   "gv": 2
   },
   {
    "j": 7,
    "f": "2026-11-29",
    "l": "Escuela de Fútbol Futbcuenca",
    "v": "C.D. Guadalajara",
-   "gl": null,
-   "gv": null
+   "gl": 0,
+   "gv": 1
   },
   {
    "j": 7,
    "f": "2026-11-29",
    "l": "C.D. Ciudad Encantada",
    "v": "E.F.B. Jesús de la Ossa",
-   "gl": null,
-   "gv": null
+   "gl": 3,
+   "gv": 0
   },
   {
    "j": 7,
    "f": "2026-11-28",
    "l": "Sp. Cabanillas",
    "v": "E.F.B. Toledo",
-   "gl": null,
-   "gv": null
+   "gl": 3,
+   "gv": 4
   },
   {
    "j": 8,
-   "f": "2026-12-06",
+   "f": "2026-12-05",
    "l": "C.D. San José Obrero",
    "v": "Sp. Cabanillas",
    "gl": null,
@@ -414,7 +414,7 @@
   },
   {
    "j": 8,
-   "f": "2026-12-06",
+   "f": "2026-12-05",
    "l": "E.F.B. Conquense",
    "v": "E.F. C.D. Salesianos",
    "gl": null,
@@ -438,7 +438,7 @@
   },
   {
    "j": 8,
-   "f": "2026-12-06",
+   "f": "2026-12-04",
    "l": "C.D. Guadalajara",
    "v": "Academia Albiceleste",
    "gl": null,
