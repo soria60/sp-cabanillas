@@ -1468,5 +1468,149 @@
    "gl": null,
    "gv": null
   }
- ]
+ ],
+ "campos": {
+  "J.Morena anexo 1- Guadalajara": {
+   "lat": 40.6399326,
+   "lon": -3.1838349,
+   "dir": "C/ Regino Pradillo s/n",
+   "loc": "Guadalajara",
+   "km": 6,
+   "min": 10
+  },
+  "J.Morena anexo 2 - Guadalajara": {
+   "lat": 40.6399326,
+   "lon": -3.1838349,
+   "dir": "C/ Regino Pradillo s/n",
+   "loc": "Guadalajara",
+   "km": 6,
+   "min": 10
+  },
+  "Jerónimo Morena - Guadalajara": {
+   "lat": 40.6399326,
+   "lon": -3.1838349,
+   "dir": "C/ Regino Pradillo s/n",
+   "loc": "Guadalajara",
+   "km": 6,
+   "min": 10
+  },
+  "Municipal Fuente de la Niña (anexo 3)": {
+   "lat": 40.6264447,
+   "lon": -3.1521047,
+   "dir": "Pº Francisco Aritmendi, 5",
+   "loc": "Guadalajara",
+   "km": 10,
+   "min": 15
+  },
+  "Municipal Fuente de la Niña": {
+   "lat": 40.6265175,
+   "lon": -3.15132,
+   "dir": "Pº Francisco Aritmendi, 5",
+   "loc": "Guadalajara",
+   "km": 10,
+   "min": 15
+  },
+  "Los Tiradores (campo 1)": {
+   "lat": 40.0699948,
+   "lon": -2.1330965,
+   "dir": "Barrio de Los Tiradores",
+   "loc": "Cuenca",
+   "km": 144,
+   "min": 135
+  },
+  "Joaquín Caparrós (Campo 2)": {
+   "lat": 40.0758652,
+   "lon": -2.1403548,
+   "dir": "C/ Sargal s/n",
+   "loc": "Cuenca",
+   "km": 144,
+   "min": 135
+  },
+  "Obispo Laplana (Campo 1)": {
+   "lat": 40.0599344,
+   "lon": -2.1363432,
+   "dir": "Plaza San José Obrero",
+   "loc": "Cuenca",
+   "km": 144,
+   "min": 135
+  },
+  "Obispo Laplana (Campo 2)": {
+   "lat": 40.0599344,
+   "lon": -2.1363432,
+   "dir": "Plaza San José Obrero",
+   "loc": "Cuenca",
+   "km": 144,
+   "min": 135
+  },
+  "San Isidro - Tarancon": {
+   "lat": 40.0065,
+   "lon": -3.0162,
+   "dir": "C/ de la Granja",
+   "loc": "Tarancón",
+   "km": 114,
+   "min": 85
+  },
+  "Carlos III - Toledo": {
+   "lat": 39.8624609,
+   "lon": -4.0344175,
+   "dir": "Avda. Más del Rivero s/n",
+   "loc": "Toledo",
+   "km": 126,
+   "min": 90
+  },
+  "San Miguel (campo 1)": {
+   "lat": 40.5688727,
+   "lon": -3.2764255,
+   "dir": "Complejo Deportivo San Miguel, C/ Alfredo Di Stéfano",
+   "loc": "Azuqueca de Henares",
+   "km": 10,
+   "min": 20
+  },
+  "San Miguel (campo 2)": {
+   "lat": 40.5688727,
+   "lon": -3.2764255,
+   "dir": "Complejo Deportivo San Miguel, C/ Alfredo Di Stéfano",
+   "loc": "Azuqueca de Henares",
+   "km": 10,
+   "min": 20
+  },
+  "Salesianos (campo 1) Guadalajara": {
+   "lat": 40.6247499,
+   "lon": -3.1619768,
+   "dir": "Colegio Salesiano, C/ Alvargómez de Ciudad Real",
+   "loc": "Guadalajara",
+   "km": 8,
+   "min": 15
+  },
+  "Salesianos - Guadalajara": {
+   "lat": 40.6247499,
+   "lon": -3.1619768,
+   "dir": "Colegio Salesiano, C/ Alvargómez de Ciudad Real",
+   "loc": "Guadalajara",
+   "km": 8,
+   "min": 15
+  },
+  "El Tomillar (Nuevo) - Alovera": {
+   "lat": 40.5890122,
+   "lon": -3.2488235,
+   "dir": "Avenida de España",
+   "loc": "Alovera",
+   "km": 8,
+   "min": 15
+  }
+ },
+ "campo_partido": {
+  "2": "J.Morena anexo 2 - Guadalajara",
+  "4": "San Miguel (campo 1)",
+  "6": "Salesianos (campo 1) Guadalajara",
+  "8": "Obispo Laplana (Campo 1)",
+  "10": "Los Tiradores (campo 1)",
+  "13": "J.Morena anexo 1- Guadalajara",
+  "14": "Municipal Fuente de la Niña",
+  "16": "J.Morena anexo 1- Guadalajara",
+  "18": "San Isidro - Tarancon",
+  "20": "Carlos III - Toledo",
+  "22": "Obispo Laplana (Campo 2)",
+  "25": "El Tomillar (Nuevo) - Alovera"
+ }
 }

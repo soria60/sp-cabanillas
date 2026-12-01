@@ -38,6 +38,8 @@ def main():
     idx = {(p["j"], norm(p["l"]), norm(p["v"])): p for p in datos["partidos"]}
     cambios, avisos, sin_acta = [], [], []
     extra = datos.setdefault("extra", {})
+    campo_partido = datos.setdefault("campo_partido", {})
+    campos = datos.setdefault("campos", {})
 
     for e in extraido:
         clave = (e["j"], norm(e["local"]), norm(e["visitante"]))
@@ -69,6 +71,19 @@ def main():
             if (nuevo["h"] or nuevo["c"]) and extra.get(str(p["j"])) != nuevo:
                 cambios.append(f"J{p['j']}: {p['l']} - {p['v']} hora/campo: {nuevo['h'] or 'sin hora'}, {nuevo['c'] or 'sin campo'}")
                 extra[str(p["j"])] = nuevo
+
+        # campo de los partidos fuera del Cabanillas (para los botones de "cómo llegar")
+        if p["v"] == YO and e.get("campo") and campo_partido.get(str(p["j"])) != e["campo"]:
+            if p.get("gl") is None:
+                cambios.append(f"J{p['j']}: {p['l']} - {p['v']} se juega en {e['campo']}")
+            campo_partido[str(p["j"])] = e["campo"]
+
+    # avisar de campos de partidos fuera pendientes que aún no tienen ubicación
+    for p in datos["partidos"]:
+        if p["v"] == YO and p.get("gl") is None:
+            c = (extra.get(str(p["j"])) or {}).get("c") or campo_partido.get(str(p["j"]))
+            if c and c not in campos:
+                avisos.append(f"J{p['j']}: el campo '{c}' no tiene ubicación en datos.json (campos); el botón de cómo llegar no saldrá")
 
     # limpiar datos de hora/campo de partidos ya jugados
     for p in datos["partidos"]:

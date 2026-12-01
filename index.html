@@ -73,6 +73,15 @@ td.pts{font-family:var(--font-display);font-size:18px;font-weight:700}
 .row .d b{display:block;font-family:var(--font-display);font-size:16px;color:var(--fg)}
 .row .t{min-width:0;font-size:14px}
 .row .t .meta{font-size:12px}
+.go{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding-top:2px}
+.go .km{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.go .km b{color:var(--fg);font-weight:600}
+.go .btns{display:flex;gap:8px;flex-wrap:wrap}
+.go a{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;text-decoration:none;color:var(--fg);background:var(--chip-bg);border:1px solid var(--line);border-radius:8px;padding:7px 11px;min-height:36px}
+.go a:hover{border-color:var(--green);color:var(--green)}
+.go a:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.go a svg{width:15px;height:15px;flex:none}
+.next .go{padding-top:0}
 .score{font-family:var(--font-display);font-size:20px;font-weight:700;font-variant-numeric:tabular-nums;display:flex;align-items:center;gap:8px}
 .pend{font-size:12px;color:var(--muted)}
 .tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
@@ -135,6 +144,7 @@ select{font:inherit;padding:7px 10px;border-radius:8px;border:1px solid var(--li
 
   <section class="notes">
     <div>Datos de la web de la Federación de Fútbol de Castilla-La Mancha. Desempate en la tabla: diferencia de goles y goles a favor; el reglamento oficial puede aplicar otros criterios.</div>
+    <div>Distancias y tiempos aproximados por carretera desde Cabanillas del Campo. El tiempo real con tráfico lo da el mapa al pulsar el botón.</div>
     <div>Escuela de Fútbol Futbcuenca está retirada de la competición; sus partidos figuran con el resultado que publica la federación.</div>
   </section>
 </div></main>
@@ -156,6 +166,18 @@ const fShort=s=>{const d=pd(s);return {d:d.getDate(),m:MESES[d.getMonth()]}};
 const fLong=s=>{const d=pd(s);return `${DIAS[d.getDay()]} ${d.getDate()} ${MESES[d.getMonth()]}`};
 const played=m=>Number.isInteger(m.gl)&&Number.isInteger(m.gv);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const CAMPOS=J.campos||{}, CP=J.campo_partido||{};
+const PIN='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>';
+const dur=min=>min<60?`${min} min`:`${Math.floor(min/60)} h${min%60?" "+(min%60)+" min":""}`;
+const campoDe=m=>{if(m.l===ME)return null;const n=(EXTRA[m.j]&&EXTRA[m.j].c)||CP[m.j];return n&&CAMPOS[n]?{n,...CAMPOS[n]}:(n?{n}:null)};
+const comoLlegar=(c,conNombre)=>{if(!c)return"";
+  const nombre=conNombre?`<div class="meta">Campo: ${esc(c.n)}${c.dir?" · "+esc(c.dir)+", "+esc(c.loc):""}</div>`:"";
+  if(c.lat==null)return nombre;
+  const ll=`${c.lat},${c.lon}`;
+  const g=`https://www.google.com/maps/dir/?api=1&destination=${ll}&travelmode=driving`;
+  const a=`https://maps.apple.com/?daddr=${ll}&dirflg=d&q=${encodeURIComponent(c.n)}`;
+  return `${nombre}<div class="go"><span class="km">≈ <b>${c.km} km</b> · ${dur(c.min)} desde Cabanillas</span><span class="btns"><a href="${g}" target="_blank" rel="noopener">${PIN}Google Maps</a><a href="${a}" target="_blank" rel="noopener">${PIN}Apple Maps</a></span></div>`;
+};
 
 document.getElementById("updated").textContent="Actualizado el "+UPDATED;
 
@@ -184,7 +206,7 @@ const nx=mine.find(m=>!played(m));
 if(nx){const casa=nx.l===ME,ex=EXTRA[nx.j]||{};
   document.getElementById("next").innerHTML=`<div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center"><div class="when">${fLong(nx.f)}${ex.h?" · "+ex.h:""}</div><span class="tag ${casa?"home":""}">${casa?"En casa":"Fuera"} · Jornada ${nx.j}</span></div>
   <div class="vs"><div>${esc(nx.l)}</div><div class="x">vs</div><div class="r">${esc(nx.v)}</div></div>
-  ${ex.c?`<div class="meta">Campo: ${esc(ex.c)}</div>`:`<div class="meta">Campo y hora por confirmar</div>`}`;
+  ${casa?(ex.c?`<div class="meta">Campo: ${esc(ex.c)}</div>`:`<div class="meta">Campo y hora por confirmar</div>`):(campoDe(nx)?comoLlegar(campoDe(nx),true):`<div class="meta">Campo y hora por confirmar</div>`)}`;
 }else document.getElementById("next-sec").hidden=true;
 
 let filtro="todos";
@@ -195,7 +217,8 @@ function drawMine(){
     let right;
     if(played(m)){const r=res(m);right=`<div class="score">${m.gl}-${m.gv}<span class="res ${r}">${r}</span></div>`}
     else right=`<span class="pend">${EXTRA[m.j]?.h||"Pendiente"}</span>`;
-    return `<div class="row"><div class="d"><b>${s.d} ${s.m}</b>J${m.j}</div><div class="t">${esc(riv)}<div class="meta">${casa?"En casa":"Fuera"}</div></div>${right}</div>`;
+    const c=(!casa&&!played(m))?campoDe(m):null;
+    return `<div class="row"><div class="d"><b>${s.d} ${s.m}</b>J${m.j}</div><div class="t">${esc(riv)}<div class="meta">${casa?"En casa":"Fuera"}${c?" · "+esc(c.n):""}</div></div>${right}${c?comoLlegar(c,false):""}</div>`;
   }).join("");
 }
 document.querySelectorAll(".tabs button").forEach(b=>b.addEventListener("click",()=>{
