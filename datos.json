@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-01",
+ "actualizado": "2026-12-02",
  "hasta_jornada": 7,
  "extra": {
   "8": {
@@ -422,7 +422,7 @@
   },
   {
    "j": 8,
-   "f": "2026-12-06",
+   "f": "2026-12-03",
    "l": "E.M.F. Alovera",
    "v": "E.M.F. Azuqueca de Henares \"A\"",
    "gl": null,
@@ -430,7 +430,7 @@
   },
   {
    "j": 8,
-   "f": "2026-12-06",
+   "f": "2026-12-05",
    "l": "C.D. Atlético Guadalajara",
    "v": "Dinamo Guadalajara",
    "gl": null,
