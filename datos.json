@@ -1,9 +1,9 @@
 {
- "actualizado": "2026-12-07",
+ "actualizado": "2026-12-09",
  "hasta_jornada": 8,
  "extra": {
   "9": {
-   "h": "",
+   "h": "13:30",
    "c": "Municipal Ramiro Almendros (anexo 2) / Cabanillas del Campo"
   },
   "10": {
@@ -478,7 +478,7 @@
   },
   {
    "j": 9,
-   "f": "2026-12-13",
+   "f": "2026-12-12",
    "l": "E.M.F. Azuqueca de Henares \"A\"",
    "v": "C.D. Atlético Guadalajara",
    "gl": null,
@@ -494,7 +494,7 @@
   },
   {
    "j": 9,
-   "f": "2026-12-13",
+   "f": "2026-12-12",
    "l": "Academia Albiceleste",
    "v": "E.F.B. Jesús de la Ossa",
    "gl": null,
@@ -510,7 +510,7 @@
   },
   {
    "j": 9,
-   "f": "2026-12-13",
+   "f": "2026-12-12",
    "l": "Sp. Cabanillas",
    "v": "C.D. Ciudad Encantada",
    "gl": null,
