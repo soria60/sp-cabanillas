@@ -1,13 +1,9 @@
 {
- "actualizado": "2026-12-10",
- "hasta_jornada": 8,
+ "actualizado": "2026-12-14",
+ "hasta_jornada": 9,
  "extra": {
-  "9": {
-   "h": "13:30",
-   "c": "Municipal Ramiro Almendros (anexo 2) / Cabanillas del Campo"
-  },
   "10": {
-   "h": "",
+   "h": "12:30",
    "c": "Los Tiradores (campo 1)"
   }
  },
@@ -465,56 +461,56 @@
    "f": "2026-12-13",
    "l": "C.D. San José Obrero",
    "v": "E.F.B. Conquense",
-   "gl": null,
-   "gv": null
+   "gl": 1,
+   "gv": 13
   },
   {
    "j": 9,
    "f": "2026-12-13",
    "l": "E.F. C.D. Salesianos",
    "v": "E.M.F. Alovera",
-   "gl": null,
-   "gv": null
+   "gl": 2,
+   "gv": 2
   },
   {
    "j": 9,
    "f": "2026-12-12",
    "l": "E.M.F. Azuqueca de Henares \"A\"",
    "v": "C.D. Atlético Guadalajara",
-   "gl": null,
-   "gv": null
+   "gl": 1,
+   "gv": 0
   },
   {
    "j": 9,
    "f": "2026-12-12",
    "l": "Dinamo Guadalajara",
    "v": "C.D. Guadalajara",
-   "gl": null,
-   "gv": null
+   "gl": 3,
+   "gv": 3
   },
   {
    "j": 9,
    "f": "2026-12-12",
    "l": "Academia Albiceleste",
    "v": "E.F.B. Jesús de la Ossa",
-   "gl": null,
-   "gv": null
+   "gl": 3,
+   "gv": 2
   },
   {
    "j": 9,
    "f": "2026-12-13",
    "l": "Escuela de Fútbol Futbcuenca",
    "v": "E.F.B. Toledo",
-   "gl": null,
-   "gv": null
+   "gl": 0,
+   "gv": 1
   },
   {
    "j": 9,
    "f": "2026-12-12",
    "l": "Sp. Cabanillas",
    "v": "C.D. Ciudad Encantada",
-   "gl": null,
-   "gv": null
+   "gl": 5,
+   "gv": 6
   },
   {
    "j": 10,
@@ -590,7 +586,7 @@
   },
   {
    "j": 11,
-   "f": "2027-01-10",
+   "f": "2026-12-22",
    "l": "E.F. C.D. Salesianos",
    "v": "C.D. Guadalajara",
    "gl": null,
