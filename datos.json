@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-14",
+ "actualizado": "2026-12-16",
  "hasta_jornada": 9,
  "extra": {
   "10": {
@@ -522,7 +522,7 @@
   },
   {
    "j": 10,
-   "f": "2026-12-20",
+   "f": "2026-12-19",
    "l": "E.M.F. Alovera",
    "v": "C.D. San José Obrero",
    "gl": null,
@@ -530,7 +530,7 @@
   },
   {
    "j": 10,
-   "f": "2026-12-20",
+   "f": "2026-12-19",
    "l": "C.D. Atlético Guadalajara",
    "v": "E.F. C.D. Salesianos",
    "gl": null,
