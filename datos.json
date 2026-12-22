@@ -1,11 +1,7 @@
 {
- "actualizado": "2026-12-21",
+ "actualizado": "2026-12-22",
  "hasta_jornada": 10,
  "extra": {
-  "10": {
-   "h": "12:30",
-   "c": "Los Tiradores (campo 1)"
-  },
   "12": {
    "h": "",
    "c": "Municipal Ramiro Almendros (anexo 2) / Cabanillas del Campo"
@@ -521,8 +517,8 @@
    "f": "2026-12-20",
    "l": "E.F.B. Conquense",
    "v": "Sp. Cabanillas",
-   "gl": null,
-   "gv": null
+   "gl": 9,
+   "gv": 2
   },
   {
    "j": 10,
