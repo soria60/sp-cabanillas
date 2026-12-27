@@ -247,6 +247,20 @@ sel.addEventListener("change",drawJ);drawJ();
 }
 </script>
 
+<script>
+// Prueba de grabación con Microsoft Clarity: solo se carga al entrar con ?grabar=prueba (enlace privado de David).
+// Al resto de visitas no se les carga nada. Si algún día se graba a más gente, hay que pedir permiso antes.
+(()=>{
+const u=new URL(location.href);
+if(u.searchParams.get("grabar")!=="prueba")return;
+// Se quita de la dirección para que no se comparta el enlace de grabación sin querer
+u.searchParams.delete("grabar");history.replaceState(null,"",u);
+window.clarity=window.clarity||function(){(window.clarity.q=window.clarity.q||[]).push(arguments)};
+window.clarity("consentv2",{ad_Storage:"denied",analytics_Storage:"granted"});
+const s=document.createElement("script");s.async=true;s.src="https://www.clarity.ms/tag/zzqgwe4011";document.head.append(s);
+})();
+</script>
+
 <script data-goatcounter="https://spcabanillas.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>

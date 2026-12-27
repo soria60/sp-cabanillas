@@ -13,3 +13,5 @@ Web: https://soria60.github.io/sp-cabanillas/
 
 ## Privacidad
 No se publica ningún nombre de jugadora.
+
+Prueba de Microsoft Clarity: solo graba al entrar con `?grabar=prueba`. Con la dirección normal no se carga.
