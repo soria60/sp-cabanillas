@@ -151,6 +151,9 @@ select{font:inherit;padding:7px 10px;border-radius:8px;border:1px solid var(--li
 
 <script>
 const ME="Sp. Cabanillas";
+// Equipos retirados: sus partidos no se juegan, aunque en la tabla cuenta el resultado que publica la federación
+const RETIRADOS=["Escuela de Fútbol Futbcuenca"];
+const noSeJuega=m=>RETIRADOS.includes(m.l)||RETIRADOS.includes(m.v);
 const MESES_L=["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
 fetch("datos.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(init).catch(()=>{
   document.querySelector("main .wrap").innerHTML='<p>No se han podido cargar los datos. Recarga la página dentro de un momento.</p>';
@@ -199,10 +202,10 @@ const me=tabla.find(x=>x.t===ME),pos=tabla.indexOf(me)+1;
 document.getElementById("stats").innerHTML=[
   [pos+"º","Posición"],[me.pts,"Puntos"],[`${me.g}-${me.e}-${me.p}`,"Ganados-empatados-perdidos"],[`${me.gf}:${me.gc}`,"Goles a favor : en contra"]
 ].map(([v,l])=>`<div class="stat"><b>${v}</b><span>${l}</span></div>`).join("");
-const jug=mine.filter(played);
+const jug=mine.filter(m=>played(m)&&!noSeJuega(m));
 document.getElementById("form").innerHTML=`<span class="lbl">Últimos resultados</span>`+jug.slice(-5).map(m=>{const r=res(m);return `<span class="res ${r}" title="Jornada ${m.j}: ${r==="G"?"ganado":r==="E"?"empatado":"perdido"}">${r}</span>`}).join("");
 
-const nx=mine.find(m=>!played(m));
+const nx=mine.find(m=>!played(m)&&!noSeJuega(m));
 if(nx){const casa=nx.l===ME,ex=EXTRA[nx.j]||{};
   document.getElementById("next").innerHTML=`<div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center"><div class="when">${fLong(nx.f)}${ex.h?" · "+ex.h:""}</div><span class="tag ${casa?"home":""}">${casa?"En casa":"Fuera"} · Jornada ${nx.j}</span></div>
   <div class="vs"><div>${esc(nx.l)}</div><div class="x">vs</div><div class="r">${esc(nx.v)}</div></div>
@@ -216,9 +219,9 @@ function drawMine(){
     const casa=m.l===ME,riv=casa?m.v:m.l,s=fShort(m.f);
     let right;
     if(played(m)){const r=res(m);right=`<div class="score">${m.gl}-${m.gv}<span class="res ${r}">${r}</span></div>`}
-    else right=`<span class="pend">${EXTRA[m.j]?.h||"Pendiente"}</span>`;
-    const c=(!casa&&!played(m))?campoDe(m):null;
-    return `<div class="row"><div class="d"><b>${s.d} ${s.m}</b>J${m.j}</div><div class="t">${esc(riv)}<div class="meta">${casa?"En casa":"Fuera"}${c?" · "+esc(c.n):""}</div></div>${right}${c?comoLlegar(c,false):""}</div>`;
+    else right=`<span class="pend">${noSeJuega(m)?"No se juega":EXTRA[m.j]?.h||"Pendiente"}</span>`;
+    const c=(!casa&&!played(m)&&!noSeJuega(m))?campoDe(m):null;
+    return `<div class="row"><div class="d"><b>${s.d} ${s.m}</b>J${m.j}</div><div class="t">${esc(riv)}<div class="meta">${noSeJuega(m)?"Rival retirado":(casa?"En casa":"Fuera")+(c?" · "+esc(c.n):"")}</div></div>${right}${c?comoLlegar(c,false):""}</div>`;
   }).join("");
 }
 document.querySelectorAll(".tabs button").forEach(b=>b.addEventListener("click",()=>{
@@ -238,7 +241,7 @@ function drawJ(){
   const j=+sel.value,ms=DATA.filter(m=>m.j===j);
   const fechas=[...new Set(ms.map(m=>m.f))].sort();
   document.getElementById("jfecha").textContent=fechas.map(fLong).join(" / ");
-  document.getElementById("jornadaList").innerHTML=ms.map(m=>`<div class="match ${m.l===ME||m.v===ME?"me":""}"><div>${esc(m.l)}</div><div class="sc ${played(m)?"":"p"}">${played(m)?`${m.gl}-${m.gv}`:"vs"}</div><div class="r">${esc(m.v)}</div></div>`).join("");
+  document.getElementById("jornadaList").innerHTML=ms.map(m=>`<div class="match ${m.l===ME||m.v===ME?"me":""}"><div>${esc(m.l)}</div><div class="sc ${played(m)?"":"p"}">${played(m)?`${m.gl}-${m.gv}`:noSeJuega(m)?"No se juega":"vs"}</div><div class="r">${esc(m.v)}</div></div>`).join("");
 }
 sel.addEventListener("change",drawJ);drawJ();
 }
