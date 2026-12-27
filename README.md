@@ -13,3 +13,5 @@ Web: https://soria60.github.io/sp-cabanillas/
 
 ## Privacidad
 No se publica ningún nombre de jugadora.
+
+La web puede grabar visitas con Microsoft Clarity, solo si la persona acepta en el aviso. Se activa poniendo el código del proyecto en `CLARITY_ID` (`index.html`); vacío, no aparece el aviso ni se carga nada.

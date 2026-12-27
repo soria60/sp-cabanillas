@@ -97,6 +97,17 @@ select{font:inherit;padding:7px 10px;border-radius:8px;border:1px solid var(--li
 .match .sc{font-family:var(--font-display);font-weight:700;font-size:19px;min-width:56px;text-align:center;font-variant-numeric:tabular-nums}
 .match .sc.p{font-size:12px;font-family:var(--font-body);font-weight:500;color:var(--muted)}
 .notes{font-size:12px;color:var(--muted);display:grid;gap:4px}
+.notes button{font:inherit;color:inherit;background:none;border:0;padding:8px 0;text-align:left;text-decoration:underline;cursor:pointer;justify-self:start}
+.aviso{position:fixed;left:0;right:0;bottom:0;z-index:10;max-height:80vh;overflow-y:auto;background:var(--surface);border-top:4px solid var(--green);box-shadow:0 -6px 24px rgba(0,0,0,.18)}
+.aviso .wrap{padding-block:14px max(14px,env(safe-area-inset-bottom,0px));display:grid;gap:10px;font-size:14px}
+.aviso p{margin:0}
+.aviso details{font-size:13px;color:var(--muted)}
+.aviso summary{cursor:pointer;padding:4px 0}
+.aviso details p{margin-top:6px}
+.aviso a{color:inherit}
+.aviso .btns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.aviso .btns button{font:inherit;font-weight:600;min-height:46px;border-radius:8px;border:1px solid var(--fg);background:var(--surface);color:var(--fg);cursor:pointer}
+.aviso button:focus-visible,.aviso summary:focus-visible,.notes button:focus-visible{outline:2px solid var(--green);outline-offset:2px}
 @media (max-width:520px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))} .hide-sm{display:none} th,td{padding:8px 5px} table{font-size:13px} .match{font-size:13px;gap:6px;padding:9px 10px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -146,6 +157,7 @@ select{font:inherit;padding:7px 10px;border-radius:8px;border:1px solid var(--li
     <div>Datos de la web de la Federación de Fútbol de Castilla-La Mancha. Desempate en la tabla: diferencia de goles y goles a favor; el reglamento oficial puede aplicar otros criterios.</div>
     <div>Distancias y tiempos aproximados por carretera desde Cabanillas del Campo. El tiempo real con tráfico lo da el mapa al pulsar el botón.</div>
     <div>Escuela de Fútbol Futbcuenca está retirada de la competición; sus partidos figuran con el resultado que publica la federación.</div>
+    <button type="button" id="cambiar" hidden>Cambiar mi elección sobre la grabación de visitas</button>
   </section>
 </div></main>
 
@@ -245,6 +257,54 @@ function drawJ(){
 }
 sel.addEventListener("change",drawJ);drawJ();
 }
+</script>
+
+<div class="aviso" id="aviso" role="region" aria-label="Permiso para grabar la visita" hidden><div class="wrap">
+  <p><b>¿Nos dejas grabar cómo usas esta página?</b> Vemos por dónde te mueves y qué tocas, para mejorarla. Si dices que no, todo funciona igual. Acepta solo si tienes 18 años o más.</p>
+  <details><summary>Más información</summary>
+    <p>Lo hace Microsoft Clarity, una herramienta de Microsoft, solo si aceptas. Guarda cookies en tu navegador y envía a Microsoft tus movimientos, toques y desplazamientos en esta página, junto con datos del dispositivo y del navegador. No se graba tu cámara, tu micrófono ni otras páginas. Las grabaciones se guardan 30 días (hasta 9 meses si las marcamos) y los mapas de toques, 9 meses.</p>
+    <p>Esta página es para madres, padres y familiares adultos.</p>
+    <p>Puedes cambiar de opinión cuando quieras al final de la página. <a href="https://privacy.microsoft.com/es-es/privacystatement" target="_blank" rel="noopener">Privacidad de Microsoft</a></p>
+  </details>
+  <div class="btns"><button type="button" data-permiso="no">Rechazar</button><button type="button" data-permiso="si">Aceptar</button></div>
+</div></div>
+
+<script>
+// Grabación de visitas con Microsoft Clarity. Solo se carga si la persona acepta.
+// Sin código de proyecto no aparece el aviso ni se carga nada. Para quitarlo, déjalo vacío.
+const CLARITY_ID="";
+(()=>{
+if(!CLARITY_ID)return;
+const CLAVE="permiso-clarity", UN_ANO=365*864e5;
+const aviso=document.getElementById("aviso"), cambiar=document.getElementById("cambiar");
+let cargado=false;
+const leer=()=>{try{const p=JSON.parse(localStorage.getItem(CLAVE));return p&&Date.now()-p.t<UN_ANO?p.v:null}catch(e){return null}};
+const guardar=v=>{try{localStorage.setItem(CLAVE,JSON.stringify({v,t:Date.now()}))}catch(e){}};
+const hueco=()=>{document.body.style.paddingBottom=aviso.hidden?"":aviso.offsetHeight+"px"};
+const mostrar=si=>{aviso.hidden=!si;cambiar.hidden=si;hueco()};
+const cargar=()=>{
+  if(cargado)return;cargado=true;
+  window.clarity=window.clarity||function(){(window.clarity.q=window.clarity.q||[]).push(arguments)};
+  window.clarity("consentv2",{ad_Storage:"denied",analytics_Storage:"granted"});
+  const s=document.createElement("script");s.async=true;s.src="https://www.clarity.ms/tag/"+CLARITY_ID;document.head.append(s);
+};
+const borrar=()=>{
+  if(window.clarity)window.clarity("consent",false);
+  ["_clck","_clsk"].forEach(c=>["",";domain="+location.hostname].forEach(d=>{document.cookie=c+"=;path=/;max-age=0"+d}));
+};
+aviso.addEventListener("click",e=>{
+  const v=e.target.dataset.permiso;if(!v)return;
+  guardar(v);mostrar(false);
+  if(v==="si")cargar();
+  else{borrar();if(cargado)location.reload()} // al recargar, Clarity ya no está en la página
+});
+cambiar.addEventListener("click",()=>{mostrar(true);aviso.querySelector("button").focus()});
+aviso.querySelector("details").addEventListener("toggle",hueco);
+addEventListener("resize",hueco);
+const v=leer();
+mostrar(!v);
+if(v==="si")cargar();
+})();
 </script>
 
 <script data-goatcounter="https://spcabanillas.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
